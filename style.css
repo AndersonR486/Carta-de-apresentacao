@@ -141,35 +141,34 @@ footer {
 .header-container {
     max-width: 800px;
     margin: 0 auto;
-    display: flex;
-    justify-content: space-between; /* Empurra o texto para a esquerda e a foto para a direita */
-    align-items: center; /* Alinha verticalmente o texto e a foto */
-    text-align: left; /* Deixa o texto alinhado à esquerda */
-    position: relative; /* Permite posicionar a foto de forma absoluta se necessário */
+    position: relative;      /* Referência para a foto */
+    padding-right: 150px;    /* Reserva espaço para a foto */
 }
 
-/* Ajustes da Foto de Perfil */
 .header-foto {
-    position: absolute;
-    top: 20px; /* Distância do topo */
-    right: 40px; /* Distância da borda direita */
-    width: 100px; /* Tamanho ajustado para o canto */
-    height: 100px; 
-    border-radius: 50%; /* Mantém redonda */
-    object-fit: cover;
+    position: absolute;      /* Mantém no canto superior direito */
+    top: 10px;               /* Distância do topo */
+    right: 20px;             /* Distância da direita */
+    width: 120px;            /* Tamanho da foto */
+    height: 120px;
+    border-radius: 50%;      /* Foto redonda */
+    object-fit: cover;       /* Evita deformação */
     border: 3px solid var(--destaque);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra leve para dar destaque */
-}   
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
 
-/* Ajuste para telas de celular (Responsividade) */
-@media (max-width: 600px) {
-    .header-container {
-        flex-direction: column-reverse; /* No celular, a foto fica em cima do texto */
-        text-align: center;
-        gap: 20px;
-    }
-    
-    nav ul {
-        justify-content: center;
-    }
+@media (max-width: 768px) {
+
+.header-container {
+    padding-right: 0;     /* Remove espaço reservado */
+    text-align: center;
+}
+
+.header-foto {
+    position: static;     /* Volta ao fluxo normal */
+    display: block;
+    margin: 0 auto 20px;  /* Centraliza a foto */
+}
+```
+
 }
