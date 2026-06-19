@@ -1,0 +1,175 @@
+    /* Configurações Gerais e Cores */
+:root {
+    --fundo: #1d2018;
+    --card-fundo: #1b1010;
+    --texto-principal: #dee2e6;
+    --texto-secundario: #e6eaee;
+    --destaque: #f1f3f5;
+    --destaque-hover: #edf3f8;
+    --borda: #dfe3e7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--texto-principal);
+    line-height: 1.6;
+}
+
+/* Cabeçalho e Navegação */
+header {
+    background-color: var(--card-fundo);
+    border-bottom: 1px solid var(--borda);
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: var(--destaque);
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--texto-principal);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--destaque);
+}
+
+/* Área Principal (Main) */
+main {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: var(--card-fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+section h2 {
+    color: var(--destaque);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--fundo);
+    padding-bottom: 5px;
+}
+
+/* Projetos (Cards) */
+article {
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+article h3 {
+    margin-bottom: 10px;
+}
+
+article p {
+    color: var(--texto-secundario);
+    margin-bottom: 15px;
+}
+
+article a {
+    text-decoration: none;
+    color: var(--destaque);
+    font-weight: 500;
+}
+
+article a:hover {
+    text-decoration: underline;
+}
+
+/* Contato */
+#contato ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+#contato li {
+    margin-bottom: 10px;
+}
+
+#contato a {
+    text-decoration: none;
+    color: var(--destaque);
+}
+
+#contato a:hover {
+    color: var(--destaque-hover);
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--borda);
+    background-color: var(--card-fundo);
+}
+/* Alinhamento do Cabeçalho com Foto */
+.header-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* Empurra o texto para a esquerda e a foto para a direita */
+    align-items: center; /* Alinha verticalmente o texto e a foto */
+    text-align: left; /* Deixa o texto alinhado à esquerda */
+    position: relative; /* Permite posicionar a foto de forma absoluta se necessário */
+}
+
+/* Ajustes da Foto de Perfil */
+.header-foto {
+    position: absolute;
+    top: 20px; /* Distância do topo */
+    right: 40px; /* Distância da borda direita */
+    width: 100px; /* Tamanho ajustado para o canto */
+    height: 100px; 
+    border-radius: 50%; /* Mantém redonda */
+    object-fit: cover;
+    border: 3px solid var(--destaque);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra leve para dar destaque */
+}   
+
+/* Ajuste para telas de celular (Responsividade) */
+@media (max-width: 600px) {
+    .header-container {
+        flex-direction: column-reverse; /* No celular, a foto fica em cima do texto */
+        text-align: center;
+        gap: 20px;
+    }
+    
+    nav ul {
+        justify-content: center;
+    }
+}
